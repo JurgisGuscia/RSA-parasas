@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <title>RSA parasas</title>
+</head>
+<body>
+    <div class="mainWrapper">
+        <div id="sender" class="controlScreen">
+            <div class="header">
+                <h2>Siuntėjas</h2>
+            </div>
+            <div class="indicatorContainer">
+                <div class="connection">
+                    <div class="connectionTitle">Serveris: </div>
+                    <div id="senderServerConnection" class="serverConnectionRedIndicator"></div>
+                </div>
+            </div>
+            <textarea id="messageInput" class="messageInput"></textarea>
+            <button id="senderButton" class="button">Siųsti žinutę</button>
+        </div>
+        <div id="senderInterrupterConnection" class="serverConnectionRedIndicator">
+        </div>
+        <div id="interrupter" class="controlScreen">
+            <div class="header">
+                <h2>Tarpininkas</h2>
+            </div>
+            <div class="indicatorContainer">
+                <div class="connection">
+                    <div class="connectionTitle">Serveris: </div>
+                    <div id="interrupterServerConnection" class="serverConnectionRedIndicator"></div>
+                </div>
+            </div>
+            <textarea id="messageInput2" class="messageInput"></textarea>
+            <div class="keyContainer">
+                <div class="keyTitle">Parašas:</div>
+                <textarea id="signature" class="keyField"></textarea>
+            </div>
+             <div class="keyContainer">
+                <div class="keyTitle">Raktas:</div>
+                <textarea id="key" class="keyField"></textarea>
+            </div>
+            <button id="interrupterButton" class="button">Persiųsti žinutę</button>
+        </div>
+        <div id="interrupterReceiverConnection" class="serverConnectionRedIndicator"></div>
+        <div id="receiver" class="controlScreen">
+            <div class="header">
+                <h2>Gavėjas</h2>
+            </div>
+            <div class="indicatorContainer">
+                <div class="connection">
+                    <div class="connectionTitle">Serveris: </div>
+                    <div id="receiverServerConnection" class="serverConnectionRedIndicator"></div>
+                </div>
+            </div>
+
+            <textarea id="messageOuput" class="messageInput"></textarea>
+            <div id="signatureVerified" class="signatureVerified"></div>
+        </div>
+    </div>
+    <script src="sender.js"></script>
+    <script src="interrupter.js"></script>
+    <script src="receiver.js"></script>
+</body>
+</html>
